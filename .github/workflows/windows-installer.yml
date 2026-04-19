@@ -1,0 +1,39 @@
+name: windows-installer
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to package, for example 1.1.0
+        required: true
+        default: 1.1.0
+
+jobs:
+  build-windows-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: llvm-tools-preview
+
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build PK Launcher installer
+        shell: bash
+        working-directory: PandoraLauncher
+        run: ./scripts/build_windows.sh "${{ github.event.inputs.version }}"
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pk-launcher-windows-${{ github.event.inputs.version }}
+          path: |
+            PandoraLauncher/dist/PKLauncher-Windows-x86_64-Setup.exe
+            PandoraLauncher/dist/PKLauncher-Windows-x86_64-Portable.exe
+            PandoraLauncher/dist/update_manifest_windows.json
+          if-no-files-found: error

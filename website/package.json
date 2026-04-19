@@ -1,0 +1,36 @@
+{
+  "name": "pk-launcher-website",
+  "version": "1.0.0",
+  "description": "Official website for PK Launcher - Advanced Minecraft Launcher",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --host=localhost",
+    "build": "echo 'Build complete - files are ready for deployment'",
+    "deploy": "firebase deploy",
+    "serve": "python -m http.server 3000",
+    "dev": "live-server --port=3000 --host=localhost --watch=."
+  },
+  "keywords": [
+    "minecraft",
+    "launcher",
+    "pk-launcher",
+    "gaming",
+    "modding"
+  ],
+  "author": "PK Launcher Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "firebase": "^9.6.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-repo/pk-launcher-website.git"
+  },
+  "homepage": "https://pk-launcher.firebaseapp.com",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

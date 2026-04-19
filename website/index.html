@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PK Launcher - Advanced Minecraft Launcher</title>
+    <meta name="description" content="Advanced Minecraft launcher with mod management, cross-instance syncing, and secure account handling." />
+    <meta name="theme-color" content="#060606" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <canvas id="web-canvas"></canvas>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>PK Launcher</h1>
+                <span class="subtitle">Advanced Minecraft Launcher</span>
+            </div>
+            <nav class="nav">
+                <a href="#features">Features</a>
+                <a href="#download">Download</a>
+                <a href="#docs">Docs</a>
+                <button id="login-btn" class="login-btn">Login</button>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">PK Launcher</h1>
+                    <p class="hero-subtitle">Next-generation Minecraft launcher with advanced features and seamless integration</p>
+                    <div class="hero-buttons">
+                        <button id="download-btn" class="btn-primary">Download Now</button>
+                        <button id="docs-btn" class="btn-secondary">Documentation</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="launcher-preview">
+                        <div class="window">
+                            <div class="window-header">
+                                <div class="window-controls">
+                                    <span class="control close"></span>
+                                    <span class="control minimize"></span>
+                                    <span class="control maximize"></span>
+                                </div>
+                                <span class="window-title">PK Launcher</span>
+                            </div>
+                            <div class="window-content">
+                                <div class="instance-list">
+                                    <div class="instance-item active">Vanilla Survival</div>
+                                    <div class="instance-item">Skyblock</div>
+                                    <div class="instance-item">Creative Mode</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="features">
+                <h2 class="section-title">Powerful Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Instance Management</h3>
+                        <p>Organize and manage multiple Minecraft instances with advanced filtering and search capabilities</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Cross-Instance Sync</h3>
+                        <p>Sync your saves, settings, resource packs, and data across different instances seamlessly</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h3>Smart Mod Management</h3>
+                        <p>Automatic mod deduplication using hard links to save up to 80% of storage space</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔐</div>
+                        <h3>Secure Authentication</h3>
+                        <p>Platform keyring integration for secure Microsoft, Mojang, and offline account management</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🖥️</div>
+                        <h3>Custom Game Output</h3>
+                        <p>Advanced game output window with syntax highlighting, search, and filtering capabilities</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Integrated Mod Browser</h3>
+                        <p>Browse and install mods directly from Modrinth's API with one-click installation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Resource Pack Manager</h3>
+                        <p>Organize and manage resource packs with preview and bulk operations</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Performance Optimization</h3>
+                        <p>Java optimization, memory management, and performance tuning for optimal gameplay</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Automatic Updates</h3>
+                        <p>Keep Minecraft, mods, and launcher updated automatically with user control</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="launcher-status" class="launcher-status">
+                <h2 class="section-title">Launcher Status</h2>
+                <div class="status-content">
+                    <div class="status-card">
+                        <div class="status-indicator" id="launcher-status">
+                            <div class="status-dot offline"></div>
+                            <span class="status-text">Checking launcher status...</span>
+                        </div>
+                        <div class="status-details">
+                            <p>PK Launcher Desktop Status</p>
+                            <small id="status-details">Make sure PK Launcher is running to enable web integration</small>
+                        </div>
+                    </div>
+                    <div class="status-actions">
+                        <button id="check-launcher" class="btn-secondary">Check Status</button>
+                        <button id="sync-instances" class="btn-primary" disabled>Sync Instances</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="download" class="download">
+                <h2 class="section-title">Download PK Launcher</h2>
+                <div class="download-content">
+                    <div class="download-info">
+                        <h3>Get the Latest Version <span class="version-badge">v1.0.0</span></h3>
+                        <p>Download PK Launcher for your platform and start enjoying advanced Minecraft launcher features with seamless web integration.</p>
+                        <div class="download-buttons">
+                            <button class="download-btn windows">
+                                <span class="icon">Windows</span>
+                                <span class="size">~50 MB</span>
+                            </button>
+                            <button class="download-btn macos">
+                                <span class="icon">macOS</span>
+                                <span class="size">~55 MB</span>
+                            </button>
+                            <button class="download-btn linux">
+                                <span class="icon">Linux</span>
+                                <span class="size">~48 MB</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="system-requirements">
+                        <h3>System Requirements</h3>
+                        <ul>
+                            <li>Windows 10+ / macOS 10.15+ / Linux (Ubuntu 18.04+)</li>
+                            <li>Java 17 or later (bundled with installer)</li>
+                            <li>4GB RAM minimum (8GB recommended)</li>
+                            <li>2GB available disk space</li>
+                            <li>Internet connection for mod downloads and updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PK Launcher</h4>
+                    <p>Advanced Minecraft launcher for the modern player</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#docs">Documentation</a></li>
+                        <li><a href="#support">Support</a></li>
+                        <li><a href="#github">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#discord">Discord</a></li>
+                        <li><a href="#reddit">Reddit</a></li>
+                        <li><a href="#twitter">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PK Launcher. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login to PK Launcher</h2>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <div class="auth-providers">
+                <button id="google-login" class="btn-google">Login with Google</button>
+                <button id="github-login" class="btn-github">Login with GitHub</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="user-menu" class="user-menu" style="display: none;">
+        <div class="user-info">
+            <img id="user-avatar" src="" alt="User Avatar">
+            <span id="user-name"></span>
+        </div>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="web-animation.js"></script>
+    <script src="launcher-integration.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
